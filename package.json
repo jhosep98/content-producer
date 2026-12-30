@@ -1,0 +1,36 @@
+{
+  "name": "content-producer",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "content": "node src/cli.ts",
+    "check": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src test",
+    "format": "oxfmt src test",
+    "format:check": "oxfmt --check src test",
+    "test": "node --test test/*.test.ts",
+    "test:integration": "node --test test/*.integration.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "playwright": "1.64.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "typescript": "5.9.3"
+  }
+}

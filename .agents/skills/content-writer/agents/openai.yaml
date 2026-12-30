@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redacción y guion"
+  short_description: "Escribe guiones y textos por canal desde evidencia"
+  default_prompt: "Usa $content-writer. Prepara un guion con su demostración y una llamada a la acción."

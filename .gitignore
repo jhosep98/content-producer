@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+campaigns/
+brands/
+*.tsbuildinfo
+__pycache__/
+
+models/

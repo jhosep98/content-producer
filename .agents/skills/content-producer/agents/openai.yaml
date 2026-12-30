@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Producer"
+  short_description: "Planifica contenido promocional para SaaS"
+  default_prompt: "Usa $content-producer para proponer una campaña a partir de este brief y pedir mi aprobación."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edición audiovisual"
+  short_description: "Planifica y revisa cortes de demos y videos verticales"
+  default_prompt: "Usa $video-editor. Prepara el montaje de esta demo y revisa la legibilidad en móvil."

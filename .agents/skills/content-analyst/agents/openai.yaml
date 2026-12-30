@@ -1,0 +1,4 @@
+interface:
+  display_name: "Análisis de contenido"
+  short_description: "Interpreta métricas y diseña la próxima prueba"
+  default_prompt: "Usa $content-analyst. Analiza estas métricas y propone una prueba editorial medible."

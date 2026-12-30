@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edición editorial"
+  short_description: "Revisa borradores, evidencia y voz de marca"
+  default_prompt: "Usa $content-editor. Revisa este borrador y señala qué debo corregir antes de producir."
