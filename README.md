@@ -1,6 +1,19 @@
 # Content Producer
 
-Herramienta local para preparar y revisar contenido de cualquier producto de software. Sirve para varias marcas: cada una tiene su carpeta en `brands/` y sus piezas en `campaigns/`. Ambas quedan fuera de git. Trabajas con el asistente en español. La CLI valida los archivos y produce imágenes, videos y entregas editables. Tú apruebas la dirección, revisas el resultado y eliges cuándo publicar.
+Herramienta local que ayuda a quien desarrolla software a mostrarlo en redes sin prometer más de lo que el producto hace. Un asistente de IA (Claude Code o Codex) redacta y revisa con roles definidos. Una CLI en TypeScript valida los archivos y produce imágenes, videos y entregas editables. Una persona aprueba cada paso y publica a mano.
+
+![Dos láminas de un carrusel y una portada de Nexo, una marca ficticia, producidas con la herramienta](docs/assets/ejemplo-nexo.png)
+
+*Piezas de Nexo, una marca ficticia, exportadas con la CLI.*
+
+## Qué resuelve
+
+- **Promesas comprobables.** Cada texto se contrasta con una ficha que indica qué se puede decir del producto, qué no y con qué fuente.
+- **Aprobaciones por versión.** La CLI no exporta el final si la previsualización aprobada cambió.
+- **Decisiones con datos.** Lee Facebook, Instagram y Search Console por marca. La lectura de Search Console aún no se ha probado con una propiedad real.
+- **Credenciales fuera de los archivos.** Se guardan en el llavero de Linux. Los [ADR](docs/adr/) explican cada decisión y sus riesgos.
+
+Está hecha con TypeScript, Zod, Playwright, Remotion, FFmpeg y Faster Whisper. Sirve para varias marcas: cada una tiene su carpeta en `brands/` y sus piezas en `campaigns/`, ambas fuera de git.
 
 ## Empieza o retoma una campaña
 
@@ -45,3 +58,7 @@ El piloto con datos ficticios produjo posts, carruseles, portadas y video vertic
 - [Instrucciones para agentes](AGENTS.md) y [criterios de selección de skills](docs/skills.md).
 
 Ejecuta `pnpm check`, `pnpm lint`, `pnpm format:check` y `pnpm test` antes de cerrar un cambio. `pnpm test:integration` renderiza imágenes y necesita Chromium.
+
+## Licencia
+
+[MIT](LICENSE). Las dependencias conservan la suya. Remotion exige una [licencia de empresa](https://www.remotion.dev/docs/license) en algunos casos.

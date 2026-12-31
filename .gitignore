@@ -6,3 +6,7 @@ brands/
 __pycache__/
 
 models/
+
+# Notas internas de trabajo
+docs/journal/
+docs/status.md
