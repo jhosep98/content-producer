@@ -9,7 +9,7 @@ Parte del texto recibido. Lee el objetivo de la campaña y ubica la fuente que p
 
 ## Revisión por prioridad
 
-1. **Prueba.** Contrasta la promesa inicial y la frase final con lo que se ve. Distingue registrar, revisar y resolver. Por ejemplo, si el video termina con «Diferencias · 1 por revisar», sustituye «Todo cuadra» por «Registramos los gastos faltantes. Queda una diferencia por revisar». Identifica como ficticios los datos de demo.
+1. **Prueba.** Coteja cada función, precio y límite con `brands/<marca>/producto.md`. Si algo no figura, bloquea esa frase hasta comprobarla. Contrasta la promesa inicial y la frase final con lo que se ve. Distingue registrar, revisar y resolver. Por ejemplo, si el video termina con «Diferencias · 1 por revisar», sustituye «Todo cuadra» por «Registramos los gastos faltantes. Queda una diferencia por revisar». Identifica como ficticios los datos de demo.
 2. **Comprensión.** Lee la apertura sin contexto y el cierre sin audio. ¿Quién reconoce aquí su problema? Suprime el preámbulo que retrasa la demostración. Si dos términos designan el mismo botón, usa el rótulo real.
 3. **Voz y acción.** Lee el texto en voz alta, conserva los giros propios del autor y elimina repeticiones. Comprueba que el CTA tenga un destino posible para esa cuenta. Señala enlaces o cifras pendientes junto al cambio que dependa de ellos.
 

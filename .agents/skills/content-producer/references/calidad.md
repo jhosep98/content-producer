@@ -9,6 +9,7 @@ Entrega imágenes en tamaño de lectura y, si hay carrusel, una vista conjunta e
 | Control | Evidencia esperada |
 | --- | --- |
 | Editorial y marca | La promesa se demuestra con el producto, el CTA tiene un destino correcto y tono, logo, fuentes y colores siguen el perfil. |
+| Producto | Cada función, precio y límite figura en `producto.md`. La interfaz es una captura de la versión publicada, con sus rótulos y colores, sin pantallas dibujadas. |
 | Visual y móvil | Revisión a tamaño de teléfono y en los recortes previstos. Textos y UI legibles, subtítulos dentro de la zona útil, jerarquía clara, desenlaces y portadas correctos. |
 | Video y audio | FFprobe confirma contenedor, códecs, tamaño, duración, pistas y cuadros según el perfil. FFmpeg completa la decodificación y mide los niveles cuando hay audio. Una revisión de principio a fin confirma sincronía, cortes, claridad de voz y ausencia de silencios o clipping no previstos. |
 | Subtítulos | Coinciden con el montaje final, conservan los nombres de marca y tienen tiempos válidos sin solapamientos no previstos. |

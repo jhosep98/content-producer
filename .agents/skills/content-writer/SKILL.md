@@ -5,7 +5,7 @@ description: Redacta desde un brief o replantea una pieza de producto para redes
 
 # Redacción y guion
 
-Lee la ficha y la dirección vigente de la campaña. Consulta [brief y marca](../content-producer/references/brief-marca.md) si falta contexto y [formatos](../content-producer/references/plataformas.md) para adaptar una pieza. Si ya hay evidencia suficiente, escribe directamente sin pedir acceso a Meta.
+Lee la ficha y la dirección vigente de la campaña, y `producto.md` y `voz.md` en `brands/<marca>/`. Promete solo lo que figura en `producto.md`. Consulta [brief y marca](../content-producer/references/brief-marca.md) si falta contexto y [formatos](../content-producer/references/plataformas.md) para adaptar una pieza. Si ya hay evidencia suficiente, escribe directamente sin pedir acceso a Meta.
 
 ## De la duda a la demostración
 
@@ -16,7 +16,7 @@ Lee la ficha y la dirección vigente de la campaña. Consulta [brief y marca](..
 
 ## Entrega al editor
 
-Para video entrega tiempo aproximado, plano, voz, rótulo y evidencia por tramo. Para un carrusel, una idea por lámina y la transición a la siguiente. Para una publicación, entrega el texto listo para revisar. Separa las notas internas del copy que verá el público.
+Para video entrega tiempo aproximado, plano, voz, rótulo y evidencia por tramo. Para un carrusel, una idea por lámina y la transición a la siguiente. Para una publicación, entrega el texto listo para revisar, con los hashtags de `voz.md` que correspondan al tema. Separa las notas internas del copy que verá el público.
 
 Ejemplo de borrador para una marca ficticia: «El gasto aparece en ambos registros. ¿Por qué sigue marcado como diferente?». Mostrar un campo con dos importes ficticios y cerrar con la acción que el usuario puede realizar. Una pantalla de consulta permite decir «revisa dónde difieren». Para prometer una corrección automática hace falta mostrarla.
 

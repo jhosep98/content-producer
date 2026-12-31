@@ -8,7 +8,7 @@ Abre esta carpeta en Codex o Claude Code. Puedes empezar con este pedido sin ins
 
 > Retoma la campaña `<id>` de `<marca>`. Lee la última dirección y sus revisiones. Dime qué está aprobado, qué afirmación podemos mostrar en pantalla y qué decisión necesitas de mí para continuar.
 
-Para una idea nueva, usa la [ficha de campaña](templates/campana.md). Si acabas de copiar el proyecto, puedes practicar con el [ejemplo ficticio de Nexo](docs/flujo-editorial.md#ejemplo-de-revisión).
+Para una marca nueva, copia [templates/marca](templates/marca/) en `brands/<marca>/` y complétala. Para una idea nueva, usa la [ficha de campaña](templates/campana.md). Si acabas de copiar el proyecto, puedes practicar con el [ejemplo ficticio de Nexo](docs/flujo-editorial.md#ejemplo-de-revisión).
 
 ## Elige una tarea
 

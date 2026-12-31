@@ -110,7 +110,7 @@ pnpm content validate "$CAMPAIGN" "$BRAND"
 
 El resultado identifica la campaña, la marca y cuántas salidas son válidas. Para trabajar en una pieza real, cambia ambas rutas por las de tu campaña antes de continuar. Elige como `ASSET` un ID del inventario de esa campaña si necesitas procesar una grabación.
 
-Crea `brands/<marca>/brand.json` y `campaigns/<id>/campaign.json`. Consulta [los contratos](../src/contracts.ts) para los campos y tipos admitidos. Los identificadores usan letras minúsculas, dígitos y guiones. Las rutas son relativas al manifiesto correspondiente. Inventaría los originales bajo `sources/` y activa `packageCopy` solo para los recursos autorizados para incluirse en el paquete editable. Conserva los archivos de marca junto a su manifiesto.
+Copia [templates/marca](../templates/marca/) en `brands/<marca>/` y crea `campaigns/<id>/campaign.json`. Consulta [los contratos](../src/contracts.ts) para los campos y tipos admitidos. Los identificadores usan letras minúsculas, dígitos y guiones. Las rutas son relativas al manifiesto correspondiente. Inventaría los originales bajo `sources/` y activa `packageCopy` solo para los recursos autorizados para incluirse en el paquete editable. Conserva los archivos de marca junto a su manifiesto.
 
 ## Producir por etapas
 

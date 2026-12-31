@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "mi-marca",
+  "name": "Mi marca",
+  "tone": "Describe la voz en una frase",
+  "palette": {
+    "background": "#ffffff",
+    "foreground": "#111111",
+    "accent": "#555555"
+  },
+  "logos": [],
+  "fonts": [],
+  "principles": ["Solo se promete lo que figura en producto.md"]
+}
