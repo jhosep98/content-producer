@@ -12,7 +12,7 @@ Llevar una pieza de una marca real desde la dirección hasta la publicación. Co
 
 ## Después · Aprender de cada publicación
 
-Conectar la primera marca real y confirmar los puntos pendientes de la [decisión de acceso a Meta](docs/adr/0002-acceso-meta.md).
+La primera marca real está conectada. Queda completar un ciclo editorial con una pieza publicada.
 
 El siguiente paso será relacionar cada publicación con una variante y comparar resultados dentro de la misma red a igual edad. Verificar una pieza por red contra Business Suite antes de programar consultas. Si faltan datos de reservas, mantener pendiente la atribución comercial.
 
