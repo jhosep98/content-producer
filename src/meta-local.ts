@@ -2,14 +2,15 @@ import { lstat, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { z } from "zod";
-import { accountSchema, assetId, resolvePage, tokenExpiry } from "./meta.ts";
+import { accountSchema, assetId, AuthorizationError, resolvePage, tokenExpiry } from "./meta.ts";
+import { inventory } from "./meta-inventory.ts";
 import { historySchema, report, sameAccount } from "./meta-report.ts";
 import { desktopVault, promptUserToken } from "./meta-keyring.ts";
 
-const brandId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const brandId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const services = { vault: desktopVault, prompt: promptUserToken, request: fetch, now: Date.now };
 
-async function readLocal<T>(file: string, schema: z.ZodType<T>): Promise<T | undefined> {
+export async function readLocal<T>(file: string, schema: z.ZodType<T>): Promise<T | undefined> {
   try {
     if (!(await lstat(file)).isFile()) throw new Error();
     const data: unknown = JSON.parse(await readFile(file, "utf8"));
@@ -20,7 +21,7 @@ async function readLocal<T>(file: string, schema: z.ZodType<T>): Promise<T | und
   }
 }
 
-async function save(file: string, data: unknown) {
+export async function save(file: string, data: unknown) {
   const tmp = `${file}.${randomUUID()}.tmp`;
   try {
     await writeFile(tmp, JSON.stringify(data, null, 2) + "\n", { mode: 0o600, flag: "wx" });
@@ -50,6 +51,7 @@ async function checkExpiry(token: string, request: typeof fetch, now: number) {
 export const metaUsage = `pnpm content meta list
 pnpm content meta connect <marca> [id-pagina]
 pnpm content meta report <marca> [--refresh|--offline]
+pnpm content meta inventory <marca>
 pnpm content meta disconnect <marca>`;
 
 export async function metaCommand(args: string[], deps = services, root = "brands") {
@@ -74,7 +76,7 @@ export async function metaCommand(args: string[], deps = services, root = "brand
     (command === "connect" && (option === undefined || assetId.safeParse(option).success)) ||
     (command === "report" &&
       (option === undefined || option === "--offline" || option === "--refresh")) ||
-    (command === "disconnect" && args.length === 2);
+    ((command === "disconnect" || command === "inventory") && args.length === 2);
   if (!brandId.safeParse(brand).success || args.length > 3 || !validAction) {
     throw new Error(metaUsage);
   }
@@ -137,6 +139,17 @@ export async function metaCommand(args: string[], deps = services, root = "brand
   if (command === "disconnect") {
     deps.vault.clear(brand, configured);
     return { brand, localCredentialRemoved: true };
+  }
+
+  if (command === "inventory") {
+    const token = deps.vault.get(brand, configured);
+    if (!token) throw new AuthorizationError("Falta la autorización local.");
+    const page = await resolvePage(configured.pageId, token, deps.request);
+    if (!sameAccount(configured, page.account))
+      throw new Error("Cambió la cuenta vinculada. Verifica los activos antes de consultar.");
+    const now = deps.now();
+    const folder = join(dir, "inventario", new Date(now).toISOString().slice(0, 10));
+    return { brand, ...(await inventory(configured, token, page, folder, deps.request, now)) };
   }
 
   const cachePath = join(dir, "meta-history.json");

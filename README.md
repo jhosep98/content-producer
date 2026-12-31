@@ -36,7 +36,7 @@ pnpm content --help
 
 ## Qué funciona hoy
 
-El piloto con datos ficticios produjo posts, carruseles, portadas y video vertical con subtítulos. Las estadísticas de Facebook e Instagram se leen por marca: conectas una vez, la credencial queda en el llavero de Linux y pides el análisis en la conversación. Cuando Meta caduca el acceso, normalmente a los 60 días, hay que reconectar. Falta probar el recorrido con una cuenta real. [Cómo conectar una marca](docs/cli.md#estadísticas-de-meta-por-marca)
+El piloto con datos ficticios produjo posts, carruseles, portadas y video vertical con subtítulos. Las estadísticas de Facebook e Instagram se leen por marca: conectas una vez, la credencial queda en el llavero de Linux y pides el análisis en la conversación. Cuando Meta caduca el acceso, normalmente a los 60 días, hay que reconectar. El recorrido se probó con una cuenta real. [Cómo conectar una marca](docs/cli.md#estadísticas-de-meta-por-marca)
 
 ## Para trabajar en el proyecto
 

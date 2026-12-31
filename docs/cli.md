@@ -45,10 +45,11 @@ pnpm content meta list
 pnpm content meta report <marca>
 pnpm content meta report <marca> --refresh
 pnpm content meta report <marca> --offline
+pnpm content meta inventory <marca>
 pnpm content meta disconnect <marca>
 ```
 
-`report` reutiliza las lecturas de menos de seis horas y actualiza el resto. `--refresh` consulta todo y `--offline` usa solo lo guardado. Incluye el alcance diario de Instagram (`reach`), las visualizaciones diarias de Facebook (`page_media_view`) de 28 días y las últimas 12 publicaciones de cada red con sus interacciones disponibles. No incluye el alcance por publicación.
+`report` reutiliza las lecturas de menos de seis horas y actualiza el resto. `--refresh` consulta todo y `--offline` usa solo lo guardado. Incluye el alcance diario de Instagram (`reach`), las visualizaciones diarias de Facebook (`page_media_view`) de 28 días y las últimas 12 publicaciones de cada red con sus interacciones disponibles. El alcance por publicación está en `inventory`.
 
 | Campo | Significado |
 | --- | --- |
@@ -60,7 +61,13 @@ pnpm content meta disconnect <marca>
 
 El historial conserva 90 días en `brands/<marca>/meta-history.json`, sin textos de publicaciones, credenciales ni enlaces de paginación. `disconnect` borra la credencial de este equipo y conserva el historial. Para revocar el acceso, quita la app desde la configuración de Facebook.
 
-Si fallan las publicaciones de Facebook por permisos, prueba a añadir `pages_read_user_content` al generar el token.
+Las publicaciones de Facebook incluyen `comments` solo si el token tiene `pages_read_user_content`. Es opcional. Si el Explorador no lo ofrece, habilítalo antes en los casos de uso de la app de Meta. Sin ese permiso el campo no aparece, lo que significa «sin dato» y no cero.
+
+### Inventario del perfil
+
+`inventory` lee el perfil, los textos, las imágenes y las métricas de hasta 50 publicaciones por red. Usa los mismos permisos y no modifica las cuentas. Guarda `inventario.json` y las imágenes en `brands/<marca>/inventario/<fecha>/`. Repetirlo el mismo día (UTC) actualiza esa carpeta.
+
+Guarda todas las láminas de los álbumes y carruseles. De cada video guarda la portada y el MP4 en `videos/`. Las portadas pueden venir recortadas: revisa el video antes de juzgar el encuadre. Los Reels de Facebook aparecen en `reels`, sin métricas. `null` en una métrica significa «sin dato», y `warnings` indica qué no se pudo leer. Los enlaces firmados de las imágenes no se guardan.
 
 ## Campaña y permisos
 

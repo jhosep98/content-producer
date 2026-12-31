@@ -100,7 +100,7 @@ async function workspace(t: TestContext) {
   const run = (...args: string[]) => metaCommand(args, deps, root);
   const read = async (...args: string[]) => {
     const result = await run("report", ...args);
-    assert.ok("facebook" in result);
+    assert.ok("mode" in result);
     return result;
   };
   const file = (brand: string, name: string) => join(root, brand, name);
@@ -286,6 +286,31 @@ test("Conserva una serie histórica si una red falla y distingue los ceros de lo
   assert.doesNotMatch(JSON.stringify(result), /secret/);
 });
 
+test("Sin permiso para contar comentarios, lee las publicaciones de Facebook y deja el dato vacío", async () => {
+  const request: typeof fetch = async (input, options) => {
+    const url = String(input);
+    if (url.includes("comments.limit"))
+      return Response.json({ error: { code: 10 } }, { status: 400 });
+    if (url.includes("published_posts")) {
+      return Response.json({ data: [{ id: "111_44", created_time: closure }] });
+    }
+    return graph(account)(input, options);
+  };
+
+  const { result } = await report(
+    account,
+    { account },
+    "refresh",
+    () => "user-secret",
+    request,
+    now,
+  );
+
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.facebook.posts.items[0].id, "111_44");
+  assert.equal(result.facebook.posts.items[0].comments, undefined);
+});
+
 test("Descarta fallos de autorización al conectar y evita sobrescribir la credencial", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "content-connect-"));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -302,4 +327,86 @@ test("Descarta fallos de autorización al conectar y evita sobrescribir la crede
     message: "Autorización vencida o revocada.",
   });
   assert.deepEqual(await metaCommand(["list"], deps, root), []);
+});
+
+test("El inventario guarda textos e imágenes sin enlaces firmados y sigue si falta una métrica", async (t) => {
+  const { deps, run, file } = await workspace(t);
+  await run("connect", "marca-a", account.pageId);
+  const cdn = "https://scontent.fbcdn.net/foto.jpg?firma=cdn-secret";
+  deps.request = async (input, options) => {
+    const url = new URL(String(input));
+    if (url.hostname === "scontent.fbcdn.net") {
+      assert.equal(new Headers(options?.headers).has("Authorization"), false);
+      const type = url.pathname.endsWith(".mp4") ? "video/mp4" : "image/jpeg";
+      return new Response("bytes", { headers: { "content-type": type } });
+    }
+    const fields = url.searchParams.get("fields") ?? "";
+    if (url.pathname === "/v27.0/111" && fields.startsWith("name")) {
+      return Response.json({ name: "Marca A", about: "Bio", cover: { source: cdn } });
+    }
+    if (url.pathname.endsWith("/published_posts")) {
+      return Response.json({
+        data: [
+          {
+            id: "111_44",
+            created_time: closure,
+            message: "Hola",
+            full_picture: cdn,
+            attachments: {
+              data: [
+                {
+                  subattachments: {
+                    data: [{ media: { image: { src: cdn } } }, { media: { image: { src: cdn } } }],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+        paging: { next: "https://example.org/?access_token=page-secret" },
+      });
+    }
+    if (url.pathname.endsWith("/video_reels")) {
+      return Response.json({
+        data: [{ id: "77", created_time: closure, source: cdn.replace(".jpg", ".mp4") }],
+      });
+    }
+    if (url.pathname === "/v27.0/222") return Response.json({ username: "marca" });
+    if (url.pathname === "/v27.0/222/media") {
+      return Response.json({
+        data: [
+          {
+            id: "88",
+            timestamp: closure,
+            media_type: "IMAGE",
+            media_url: "https://example.org/ajena.jpg",
+          },
+        ],
+      });
+    }
+    if (url.pathname === "/v27.0/88/insights") {
+      return Response.json({ data: [{ name: "reach", values: [{ value: 0 }] }] });
+    }
+    if (url.pathname === "/v27.0/111_44/insights") {
+      return Response.json({ error: { code: 100, message: "page-secret" } }, { status: 400 });
+    }
+    return graph(account)(input, options);
+  };
+
+  const result = await run("inventory", "marca-a");
+
+  assert.ok("file" in result);
+  const post = result.facebook.posts?.[0];
+  assert.equal(post?.message, "Hola");
+  assert.equal(post?.metrics, null);
+  assert.deepEqual(result.facebook.reels?.[0].videos, ["videos/facebook-reel-77.mp4"]);
+  assert.equal(post?.images.length, 2);
+  assert.equal(result.instagram?.posts?.[0].metrics?.reach, 0);
+  assert.equal(result.instagram?.posts?.[0].metrics?.views, null);
+  assert.deepEqual(result.instagram?.posts?.[0].images, []);
+  assert.equal(result.warnings.length, 3, result.warnings.join("\n"));
+  const folder = join("inventario", "2026-12-30");
+  assert.equal(await readFile(file("marca-a", join(folder, post!.images[0])), "utf8"), "bytes");
+  const saved = await readFile(file("marca-a", join(folder, "inventario.json")), "utf8");
+  assert.doesNotMatch(JSON.stringify(result) + saved, /secret/);
 });

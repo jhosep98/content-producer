@@ -14,7 +14,7 @@ Empieza por la decisión que el usuario quiere tomar. Recupera la pregunta de ca
 3. Lee `status`, `checkedAt` y `warnings` de cada sección antes de interpretar. Di la fecha del corte y qué quedó pendiente. Un fallo en una red no invalida la otra.
 4. Si `reconnect` es `true`, avisa y sigue con el histórico si existe. Ofrece ejecutar `pnpm content meta connect <marca>`, que abre un campo oculto en el equipo. Espera la confirmación del usuario. Si la marca es nueva, pide el ID de su página y sigue [la guía de conexión](../../../docs/cli.md#estadísticas-de-meta-por-marca).
 
-El informe trae series diarias de cuenta e interacciones de las últimas publicaciones. No trae el alcance de cada publicación: pide una captura de Business Suite si la decisión depende de ese dato.
+El informe trae series diarias de cuenta e interacciones de las últimas publicaciones. Si en Facebook falta `comments` o `shares`, es «sin dato», no cero. Para revisar el perfil, los textos, las imágenes o el alcance de cada publicación ejecuta `pnpm content meta inventory <marca>` y mira las imágenes guardadas. No propongas retirar una pieza solo por tener pocas vistas.
 
 ## Qué comparar
 

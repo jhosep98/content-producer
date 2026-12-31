@@ -16,8 +16,9 @@ const graph = "https://graph.facebook.com/v27.0/";
 
 export class AuthorizationError extends Error {}
 export class AccountChanged extends Error {}
+class PermissionError extends Error {}
 
-async function get(path: string, token: string, request: typeof fetch) {
+export async function get(path: string, token: string, request: typeof fetch) {
   const response = await request(graph + path, {
     headers: { Authorization: `Bearer ${token}` },
     redirect: "error",
@@ -33,7 +34,7 @@ async function get(path: string, token: string, request: typeof fetch) {
     if (code === 190 || code === 102)
       throw new AuthorizationError("Autorización vencida o revocada.");
     if (code === 10 || (code >= 200 && code <= 299))
-      throw new Error("Revisa los permisos de lectura del activo.");
+      throw new PermissionError("Revisa los permisos de lectura del activo.");
     throw new Error(`Meta devolvió el código ${code}.`);
   }
   if (response.status === 401) throw new AuthorizationError("Meta rechazó la credencial.");
@@ -82,7 +83,7 @@ export async function tokenExpiry(userToken: string, request: typeof fetch) {
 }
 
 // Meta a veces devuelve +0000. Usamos un único cierre UTC incluso si cambia el formato.
-const time = z
+export const time = z
   .string()
   .transform((value) => value.replace(/([+-]\d{2})(\d{2})$/, "$1:$2"))
   .pipe(z.iso.datetime({ offset: true }))
@@ -179,8 +180,15 @@ export async function recent(
         .parse(item.media_product_type === "REELS" ? "REELS" : item.media_type),
     }));
   }
-  const path = `${id}/published_posts?fields=id,created_time,shares,comments.limit(0).summary(true)&limit=12`;
-  const result = facebookPosts.safeParse(await get(path, token, request));
+  const path = `${id}/published_posts?limit=12&fields=id,created_time,shares`;
+  // El conteo de comentarios exige pages_read_user_content, un permiso opcional.
+  const body = await get(`${path},comments.limit(0).summary(true)`, token, request).catch(
+    (error: unknown) => {
+      if (error instanceof PermissionError) return get(path, token, request);
+      throw error;
+    },
+  );
+  const result = facebookPosts.safeParse(body);
   if (!result.success) throw new Error("Formato de publicaciones inesperado en Facebook.");
   return result.data.data.map((item) => ({
     id: item.id,
