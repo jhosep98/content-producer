@@ -16,6 +16,10 @@ Empieza por la decisión que el usuario quiere tomar. Recupera la pregunta de ca
 
 El informe trae series diarias de cuenta e interacciones de las últimas publicaciones. Si en Facebook falta `comments` o `shares`, es «sin dato», no cero. Para revisar el perfil, los textos, las imágenes o el alcance de cada publicación ejecuta `pnpm content meta inventory <marca>` y mira las imágenes guardadas. No propongas retirar una pieza solo por tener pocas vistas.
 
+## Elegir temas con las búsquedas de Google
+
+Ejecuta `pnpm content search report <marca>`. Usa las búsquedas y sus páginas para proponer temas, no para medir el efecto de una publicación en redes. Separa las búsquedas de la marca de las demás y di cuántas impresiones quedan fuera de `listedQueries`. Con pocas impresiones, preséntalo como indicio. Las correcciones de la web van en el repositorio de la web.
+
 ## Qué comparar
 
 - Registra red, cuenta, unidad (cuenta o publicación), período, zona horaria, fecha de corte, origen y distribución orgánica o pagada cuando se conozca. Distingue la fecha de publicación de `end_time`. Marca huecos como «sin dato» y conserva los ceros reales.

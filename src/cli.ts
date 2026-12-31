@@ -1,9 +1,11 @@
 import { loadProject } from "./contracts.ts";
 import { doctor } from "./doctor.ts";
+import { searchCommand, searchUsage } from "./google-local.ts";
 import { metaUsage, metaCommand } from "./meta-local.ts";
 
 const usage = `pnpm content doctor
 ${metaUsage}
+${searchUsage}
 pnpm content validate <campaign.json> <brand.json>
 pnpm content stills <campaign.json> <brand.json> <preview|final>
 pnpm content ingest <campaign.json> <brand.json> <asset-id> [modelo-local]
@@ -15,6 +17,10 @@ async function main(args: string[]) {
   const [command, campaignFile, brandFile, mode] = args;
   if (command === "meta") {
     console.log(JSON.stringify(await metaCommand(args.slice(1)), null, 2));
+    return;
+  }
+  if (command === "search") {
+    console.log(JSON.stringify(await searchCommand(args.slice(1)), null, 2));
     return;
   }
   if (command === "doctor" && args.length === 1) {

@@ -69,6 +69,35 @@ Las publicaciones de Facebook incluyen `comments` solo si el token tiene `pages_
 
 Guarda todas las láminas de los álbumes y carruseles. De cada video guarda la portada y el MP4 en `videos/`. Las portadas pueden venir recortadas: revisa el video antes de juzgar el encuadre. Los Reels de Facebook aparecen en `reels`, sin métricas. `null` en una métrica significa «sin dato», y `warnings` indica qué no se pudo leer. Los enlaces firmados de las imágenes no se guardan.
 
+## Búsquedas de Google por marca
+
+Lee Search Console con una cuenta de servicio de solo lectura. [Decisión y riesgos](adr/0003-acceso-search-console.md)
+
+### Conectar una marca
+
+1. En [Google Cloud](https://console.cloud.google.com/), crea un proyecto y habilita la [API de Search Console](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com).
+2. En [Cuentas de servicio](https://console.cloud.google.com/iam-admin/serviceaccounts), crea una sin roles del proyecto. En su pestaña de claves, crea una de tipo JSON.
+3. En [Search Console](https://search.google.com/search-console), abre Configuración, Usuarios y permisos, y añade el correo de esa cuenta con permiso Restringido. Si la conexión falla por acceso, prueba con Completo. Si Search Console no encuentra el correo de una cuenta recién creada, puede ser un fallo de Google: conserva la cuenta y reinténtalo en uno o dos días. Mientras tanto, exporta los datos desde Rendimiento.
+4. Conecta la marca. Una propiedad de dominio se escribe `sc-domain:ejemplo.pe`. Una de prefijo se escribe como la URL completa, con la barra final.
+
+   ```sh
+   pnpm content search connect <marca> <propiedad> <clave.json>
+   ```
+
+5. Borra el archivo de clave descargado. La copia de trabajo queda en el llavero.
+
+### Consultar y desconectar
+
+```sh
+pnpm content search report <marca>
+pnpm content search report <marca> --refresh
+pnpm content search disconnect <marca>
+```
+
+`report` guarda un corte por día (UTC) en `brands/<marca>/busquedas/<fecha>.json` y lo reutiliza hasta el día siguiente. Pide los últimos 90 días de datos definitivos: totales, serie diaria, búsquedas, páginas, combinación de ambas, países, dispositivos y sitemaps. Los días más recientes pueden faltar.
+
+`listedQueries` suma solo las búsquedas que Google detalla. La diferencia con `totals` son búsquedas que omite, no un error. La API no ofrece los totales de indexación ni Core Web Vitals: consúltalos en la web. `disconnect` borra la clave de este equipo. Para revocar el acceso, quita el usuario en Search Console y elimina la clave en Google Cloud.
+
 ## Campaña y permisos
 
 Puedes ensayar la validación con el piloto ficticio si existe en el equipo.
