@@ -57,7 +57,7 @@ El piloto con datos ficticios produjo posts, carruseles, portadas y video vertic
 - [Prioridades](ROADMAP.md) y [decisiones sobre el flujo local](docs/adr/0001-flujo-local.md).
 - [Instrucciones para agentes](AGENTS.md) y [criterios de selección de skills](docs/skills.md).
 
-Ejecuta `pnpm check`, `pnpm lint`, `pnpm format:check` y `pnpm test` antes de cerrar un cambio. `pnpm test:integration` renderiza imágenes y necesita Chromium.
+Ejecuta `pnpm check`, `pnpm lint`, `pnpm format:check` y `pnpm test` antes de cerrar un cambio. Un hook los ejecuta en cada commit y se activa con `pnpm install`. GitHub Actions los repite en cada push a `main`. `pnpm test:integration` renderiza imágenes y necesita Chromium.
 
 ## Licencia
 

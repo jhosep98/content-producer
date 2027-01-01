@@ -11,6 +11,8 @@ Las pruebas unitarias y de integración usan el ejecutor incluido en Node. Vites
 
 Mantener `node:test`. Node 24 y 26 ejecutan TypeScript directamente, así que las pruebas corren igual que la CLI, sin transformación ni dependencias añadidas.
 
+Las pruebas se quedan en `test/`, separadas de `src/`: son pocas y varias cubren más de un módulo.
+
 ## Alternativas
 
 | Opción | Por qué no |
