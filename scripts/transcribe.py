@@ -19,7 +19,9 @@ def main():
     with wave.open(args.audio, "rb") as source:
         if (source.getnchannels(), source.getsampwidth(), source.getframerate()) != (1, 2, 16000):
             raise ValueError("Se requiere WAV PCM mono de 16 bits a 16 kHz")
-        audio = np.frombuffer(source.readframes(source.getnframes()), dtype="<i2").astype(np.float32)
+        audio = np.frombuffer(source.readframes(source.getnframes()), dtype="<i2").astype(
+            np.float32
+        )
         audio /= 32768.0
     model = WhisperModel(
         args.model,
@@ -43,15 +45,20 @@ def main():
         end = round(segment.end * 1000)
         if text and start < end:
             transcript.append({"startMs": start, "endMs": end, "text": text})
-    print(json.dumps({
-        "version": 1,
-        "language": info.language,
-        "engine": "faster-whisper",
-        "model": args.model,
-        "elapsedMs": round((time.monotonic() - started) * 1000),
-        "peakMemoryKiB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-        "segments": transcript,
-    }, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "version": 1,
+                "language": info.language,
+                "engine": "faster-whisper",
+                "model": args.model,
+                "elapsedMs": round((time.monotonic() - started) * 1000),
+                "peakMemoryKiB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                "segments": transcript,
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

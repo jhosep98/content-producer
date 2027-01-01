@@ -12,6 +12,7 @@
     "lint": "oxlint --deny-warnings src test",
     "format": "oxfmt src test",
     "format:check": "oxfmt --check src test",
+    "check:python": "uvx ruff@0.17.8 check scripts && uvx ruff@0.17.8 format --check scripts",
     "test": "node --test test/*.test.ts",
     "test:integration": "node --test test/*.integration.ts"
   },
@@ -40,6 +41,10 @@
     "{src,test}/**/*.{ts,tsx}": [
       "oxlint --deny-warnings --fix",
       "oxfmt"
+    ],
+    "scripts/*.py": [
+      "uvx ruff@0.17.8 check --fix",
+      "uvx ruff@0.17.8 format"
     ]
   }
 }

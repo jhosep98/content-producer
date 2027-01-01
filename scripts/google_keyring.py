@@ -1,4 +1,5 @@
 """Clave de la cuenta de servicio de Google en Secret Service. La clave viaja por tuberías."""
+
 import sys
 
 import gi
@@ -6,10 +7,14 @@ import gi
 gi.require_version("Secret", "1")
 from gi.repository import Secret
 
-schema = Secret.Schema.new("local.contentproducer.Google", Secret.SchemaFlags.NONE, {
-    "brand": Secret.SchemaAttributeType.STRING,
-    "property": Secret.SchemaAttributeType.STRING,
-})
+schema = Secret.Schema.new(
+    "local.contentproducer.Google",
+    Secret.SchemaFlags.NONE,
+    {
+        "brand": Secret.SchemaAttributeType.STRING,
+        "property": Secret.SchemaAttributeType.STRING,
+    },
+)
 
 
 def main():
@@ -22,8 +27,12 @@ def main():
     elif operation == "store":
         key = sys.stdin.read().strip()
         if not key or not Secret.password_store_sync(
-            schema, attributes, Secret.COLLECTION_DEFAULT,
-            f"Content Producer · Google · {brand} · {site}", key, None
+            schema,
+            attributes,
+            Secret.COLLECTION_DEFAULT,
+            f"Content Producer · Google · {brand} · {site}",
+            key,
+            None,
         ):
             sys.exit(1)
     elif operation == "clear":

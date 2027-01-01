@@ -57,7 +57,7 @@ El piloto con datos ficticios produjo posts, carruseles, portadas y video vertic
 - [Prioridades](ROADMAP.md) y [decisiones sobre el flujo local](docs/adr/0001-flujo-local.md).
 - [Instrucciones para agentes](AGENTS.md) y [criterios de selección de skills](docs/skills.md).
 
-Ejecuta `pnpm check`, `pnpm lint`, `pnpm format:check` y `pnpm test` antes de cerrar un cambio. Los hooks se activan con `pnpm install`: corrigen lint y formato de lo que se va a commitear, comprueban tipos y pruebas, y exigen [Conventional Commits](https://www.conventionalcommits.org/). GitHub Actions repite las comprobaciones en cada push a `main`. `pnpm test:integration` renderiza imágenes y necesita Chromium.
+Ejecuta `pnpm check`, `pnpm lint`, `pnpm format:check` y `pnpm test` antes de cerrar un cambio. Si cambias `scripts/*.py`, añade `pnpm check:python`, que requiere [uv](https://docs.astral.sh/uv/). Los hooks se activan con `pnpm install`: corrigen lint y formato de lo que se va a commitear, comprueban tipos y pruebas, y exigen [Conventional Commits](https://www.conventionalcommits.org/). GitHub Actions repite las comprobaciones en cada push a `main`. `pnpm test:integration` renderiza imágenes y necesita Chromium.
 
 ## Licencia
 
