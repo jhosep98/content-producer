@@ -2,6 +2,7 @@
 
 - Estado: aceptada por el responsable.
 - Fecha: 2027-01-01
+- Modificada por: [ADR-0006](0006-hooks-con-husky.md), que cambia el hook nativo por husky, lint-staged y commitlint.
 
 ## Contexto
 

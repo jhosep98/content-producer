@@ -1,6 +1,6 @@
 # CLI local
 
-Ejecuta los comandos desde la raíz de Content Producer. Usa Node 24 o 26 y pnpm. Instala FFmpeg y FFprobe para las operaciones multimedia. Para preparar una campaña en texto puedes empezar por la [ficha editorial](../templates/campana.md).
+Ejecuta los comandos desde la raíz de Content Producer. Usa pnpm y la versión de Node indicada en `.nvmrc`. Instala FFmpeg y FFprobe para las operaciones multimedia. Para preparar una campaña en texto puedes empezar por la [ficha editorial](../templates/campana.md).
 
 ```sh
 pnpm install --frozen-lockfile

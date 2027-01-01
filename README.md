@@ -37,7 +37,7 @@ Puedes pedir cada tarea en lenguaje natural. Para elegir una skill en particular
 
 ## Preparar la CLI
 
-Usa Node.js 24 o 26 y la versión de pnpm fijada en [package.json](package.json). Instala FFmpeg y FFprobe para trabajar con medios.
+Usa la versión de Node.js indicada en [.nvmrc](.nvmrc) y la de pnpm fijada en [package.json](package.json). Instala FFmpeg y FFprobe para trabajar con medios.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -57,7 +57,7 @@ El piloto con datos ficticios produjo posts, carruseles, portadas y video vertic
 - [Prioridades](ROADMAP.md) y [decisiones sobre el flujo local](docs/adr/0001-flujo-local.md).
 - [Instrucciones para agentes](AGENTS.md) y [criterios de selección de skills](docs/skills.md).
 
-Ejecuta `pnpm check`, `pnpm lint`, `pnpm format:check` y `pnpm test` antes de cerrar un cambio. Un hook los ejecuta en cada commit y se activa con `pnpm install`. GitHub Actions los repite en cada push a `main`. `pnpm test:integration` renderiza imágenes y necesita Chromium.
+Ejecuta `pnpm check`, `pnpm lint`, `pnpm format:check` y `pnpm test` antes de cerrar un cambio. Los hooks se activan con `pnpm install`: corrigen lint y formato de lo que se va a commitear, comprueban tipos y pruebas, y exigen [Conventional Commits](https://www.conventionalcommits.org/). GitHub Actions repite las comprobaciones en cada push a `main`. `pnpm test:integration` renderiza imágenes y necesita Chromium.
 
 ## Licencia
 
